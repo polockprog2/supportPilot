@@ -1,11 +1,12 @@
-
 from fastapi import FastAPI
-from app.api.routes import chat, health
+from app.api.routes import chat, health, businesses
+from app.config import settings
+    
 
 app = FastAPI(
-    title="SupportPilot API",
-    description="AI-powered customer support platform",
-    version="0.1.0",
+    title=settings.app_name,
+    description=settings.app_description,
+    version=settings.app_version,
 )
 
 # Register routers
@@ -15,6 +16,12 @@ app.include_router(
     chat.router,
     prefix="/api/v1",
     tags=["Chat"]
+)
+
+app.include_router(
+    businesses.router,
+    prefix="/api/v1",
+    tags=["Businesses"],
 )
 
 
